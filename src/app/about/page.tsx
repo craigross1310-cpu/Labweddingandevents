@@ -125,7 +125,7 @@ export default function AboutPage() {
 
       {/* Full-bleed */}
       <section aria-hidden>
-        <ParallaxImage photo={img.gbBoardDetail} className="h-[70svh] md:h-[90svh]" sizes="100vw" strength={10} />
+        <ParallaxImage photo={img.gbBoardDetail} className="h-[46svh] md:h-[90svh]" sizes="100vw" strength={10} />
       </section>
 
       {/* What we believe */}

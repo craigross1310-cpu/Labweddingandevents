@@ -12,8 +12,8 @@
   --color-stone: #dfd6d2;
   --color-sand: #cdbfae;
   --color-champagne: #b09572;
-  --color-taupe: #85766a;
-  --color-mocha: #5b4a3f;
+  --color-taupe: #6f6155;
+  --color-mocha: #54443a;
   --color-espresso: #2b211c;
   --color-ink: #17120f;
   --color-blush: #e8d5cf;
@@ -54,7 +54,7 @@ body {
   background: var(--color-ivory);
   color: var(--color-espresso);
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -74,6 +74,15 @@ img {
   -webkit-user-drag: none;
 }
 
+/* Bodoni at a sturdier weight and a lower optical size: thicker hairlines, easier to read.
+   In the base layer so utilities such as font-bold still win. */
+@layer base {
+  .font-display {
+    font-weight: 500;
+    font-variation-settings: "opsz" 14;
+  }
+}
+
 /* ── Typography helpers ───────────────────────────────────────── */
 @utility eyebrow {
   font-family: var(--font-sans);
@@ -86,15 +95,17 @@ img {
 
 @utility display-xl {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(3.1rem, 9.4vw, 9.75rem);
+  font-weight: 500;
+  font-variation-settings: "opsz" 14;
+  font-size: clamp(2.9rem, 7.9vw, 8.25rem);
   line-height: 0.92;
   letter-spacing: -0.025em;
 }
 
 @utility display-lg {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
+  font-variation-settings: "opsz" 14;
   font-size: clamp(2.6rem, 6.4vw, 6.5rem);
   line-height: 0.96;
   letter-spacing: -0.02em;
@@ -102,7 +113,8 @@ img {
 
 @utility display-md {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
+  font-variation-settings: "opsz" 14;
   font-size: clamp(2.1rem, 4.4vw, 4.25rem);
   line-height: 1.02;
   letter-spacing: -0.015em;
@@ -110,7 +122,8 @@ img {
 
 @utility display-sm {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
+  font-variation-settings: "opsz" 14;
   font-size: clamp(1.6rem, 2.6vw, 2.5rem);
   line-height: 1.12;
   letter-spacing: -0.01em;
@@ -118,7 +131,7 @@ img {
 
 @utility lede {
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(1.05rem, 1.25vw, 1.2rem);
   line-height: 1.75;
 }
@@ -217,6 +230,8 @@ img {
   border-bottom: 1px solid color-mix(in oklab, var(--color-espresso) 28%, transparent);
   padding: 0.85rem 0 0.7rem;
   font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "opsz" 14;
   font-size: 1.25rem;
   color: var(--color-espresso);
   border-radius: 0;

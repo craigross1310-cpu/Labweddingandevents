@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { img, type Photo } from "@/content/images";
 import { ArrowLink } from "@/components/ArrowLink";
 import { MaskText } from "@/components/Reveal";
@@ -17,6 +17,13 @@ const slides: { photo: Photo; title: string; href: string }[] = [
 
 const DURATION = 6000;
 
+const desktopQuery = "(min-width: 1024px)";
+function subscribe(cb: () => void) {
+  const mq = window.matchMedia(desktopQuery);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
 export function Hero() {
   const [index, setIndex] = useState(0);
   const reduce = useReducedMotion();
@@ -24,6 +31,8 @@ export function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const archY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-10%"]);
+  // Parallax only side by side on desktop — stacked on mobile it would push the photo into the headline
+  const isDesktop = useSyncExternalStore(subscribe, () => window.matchMedia(desktopQuery).matches, () => false);
 
   useEffect(() => {
     if (reduce) return;
@@ -35,10 +44,10 @@ export function Hero() {
 
   return (
     <section ref={ref} className="relative overflow-hidden" aria-label="Introduction">
-      <div className="container-lux grid min-h-[100svh] grid-cols-1 items-center gap-10 pb-16 pt-24 md:pt-28 lg:grid-cols-12 lg:gap-6 lg:pb-12">
+      <div className="container-lux grid min-h-[100svh] grid-cols-1 items-center gap-10 pb-6 pt-24 md:pt-28 lg:grid-cols-12 lg:gap-6 lg:pb-12">
         {/* Arch slideshow */}
         <motion.div
-          style={{ y: archY }}
+          style={isDesktop ? { y: archY } : undefined}
           className="order-1 mx-auto w-full max-w-[26rem] lg:order-2 lg:col-span-5 lg:col-start-8 lg:max-w-none"
         >
           <div className="mx-auto w-full lg:w-[min(100%,calc(76svh*10/13))]">
@@ -112,7 +121,7 @@ export function Hero() {
         </motion.div>
 
         {/* Copy */}
-        <motion.div style={{ y: textY }} className="order-2 lg:order-1 lg:col-span-7 lg:pr-8">
+        <motion.div style={isDesktop ? { y: textY } : undefined} className="order-2 lg:order-1 lg:col-span-7 lg:pr-8">
           <motion.p
             className="eyebrow text-taupe"
             initial={{ opacity: 0 }}
@@ -141,7 +150,7 @@ export function Hero() {
           >
             <p className="lede mt-8 max-w-[34rem] text-mocha lg:mt-10">
               Founded by Leah and Bronte in 2020, LAB designs the décor, signage and styling that turn a venue into
-              <em className="font-display text-[1.08em]"> your </em>
+              <em className="font-display leading-none"> your </em>
               wedding — with planning and on-the-day coordination through our sister business, Nola &amp; Co.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">

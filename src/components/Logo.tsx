@@ -17,7 +17,7 @@ export function Logo({ className = "", withScript = true, size = "md" }: Props) 
   const s = sizes[size];
   return (
     <span className={`inline-flex flex-col items-center leading-none ${className}`} aria-label="LAB Weddings & Events">
-      <span aria-hidden className={`font-display font-bold tracking-[-0.03em] ${s.mark}`} style={{ lineHeight: 0.82 }}>
+      <span aria-hidden className={`font-display font-bold tracking-[-0.03em] ${s.mark}`} style={{ lineHeight: 0.82, fontVariationSettings: "normal" }}>
         LaB
       </span>
       {withScript && (

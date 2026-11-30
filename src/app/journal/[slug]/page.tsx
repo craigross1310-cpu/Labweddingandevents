@@ -40,7 +40,7 @@ function BlockView({ block, first }: { block: Block; first: boolean }) {
       return <h2 className="display-sm pt-6">{block.text}</h2>;
     case "quote":
       return (
-        <blockquote className="my-6 border-y hairline py-10 text-center md:-mx-16">
+        <blockquote className="my-6 border-y hairline py-10 text-center lg:-mx-16">
           <p className="display-sm italic">&ldquo;{block.text}&rdquo;</p>
         </blockquote>
       );
@@ -56,7 +56,7 @@ function BlockView({ block, first }: { block: Block; first: boolean }) {
       );
     case "image":
       return (
-        <figure className="my-6 md:-mx-24">
+        <figure className="my-6 lg:-mx-24">
           <div className="relative aspect-[4/3] overflow-hidden">
             <Image src={block.photo.src} alt={block.photo.alt} fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
           </div>

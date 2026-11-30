@@ -16,7 +16,7 @@ const bodoni = Bodoni_Moda({
 
 const jost = Jost({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500"],
   variable: "--font-jost",
   display: "swap",
 });

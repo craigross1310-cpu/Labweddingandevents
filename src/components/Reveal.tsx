@@ -58,7 +58,7 @@ export function MaskText({
       {...(immediate ? { animate: "show" } : { whileInView: "show", viewport: { once: true, margin: "0px 0px -8% 0px" } })}
     >
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+        <span key={i} className="-mx-[0.1em] -mb-[0.08em] block overflow-hidden px-[0.1em] pb-[0.08em]">
           <motion.span
             className={`block ${lineClassName}`}
             variants={{ hidden: { y: "105%" }, show: { y: "0%" } }}

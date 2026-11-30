@@ -13,12 +13,15 @@ import { getStory } from "@/content/stories";
 import { collections } from "@/content/services";
 import { site } from "@/content/site";
 
-function Pill({ photo, className = "" }: { photo: Photo; className?: string }) {
+/** A word followed by a small arched photograph — kept together so the photo never wraps onto its own line */
+function WithPill({ children, photo, after = "" }: { children: React.ReactNode; photo: Photo; after?: string }) {
   return (
-    <span
-      className={`arch relative mx-[0.12em] inline-block h-[0.82em] w-[0.66em] translate-y-[0.08em] overflow-hidden align-baseline ${className}`}
-    >
-      <Image src={photo.src} alt="" fill sizes="80px" className="object-cover" />
+    <span className="whitespace-nowrap">
+      {children}
+      <span className="arch relative ml-[0.14em] inline-block h-[0.86em] w-[0.7em] translate-y-[0.1em] overflow-hidden align-baseline">
+        <Image src={photo.src} alt="" fill sizes="80px" className="object-cover" />
+      </span>
+      {after}
     </span>
   );
 }
@@ -50,18 +53,19 @@ export default function Home() {
       <Hero />
 
       {/* ── Introduction ─────────────────────────────────────── */}
-      <section className="container-lux py-28 md:py-44" aria-labelledby="intro-heading">
+      <section className="container-lux pb-24 pt-14 md:py-44" aria-labelledby="intro-heading">
         <Reveal>
           <p className="eyebrow text-taupe">A bit about us</p>
         </Reveal>
         <Reveal delay={0.1}>
           <h2 id="intro-heading" className="display-md mt-8 max-w-[22ch] md:max-w-[26ch]">
-            Since 2020, Leah &amp; Bronte
-            <Pill photo={img.leahBronte} /> have brought hundreds of celebrations to life — welcome signs
-            <Pill photo={img.autumnMirror} />, aisles
-            <Pill photo={img.ceremonyRoom} />, seating plans and the{" "}
-            <em className="text-mocha">finishing touches</em>
-            <Pill photo={img.namePlace} /> your guests remember.
+            Since 2020, Leah &amp; <WithPill photo={img.leahBronte}>Bronte</WithPill> have brought hundreds of
+            celebrations to life — welcome <WithPill photo={img.autumnMirror} after=",">signs</WithPill>{" "}
+            <WithPill photo={img.ceremonyRoom} after=",">aisles</WithPill> seating plans and the{" "}
+            <em className="text-mocha">
+              finishing <WithPill photo={img.namePlace}>touches</WithPill>
+            </em>{" "}
+            your guests remember.
           </h2>
         </Reveal>
         <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-12">

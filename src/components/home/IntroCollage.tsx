@@ -54,10 +54,9 @@ export function IntroCollage() {
       <Reveal className="absolute left-0 top-0 z-20 w-[34%]" delay={0.15}>
         <Drift distance={18}>
           <Framed
-            photo={img.leahBronte}
+            photo={img.leahBrontePortrait}
             sizes="(min-width: 768px) 14vw, 34vw"
             shape="arch aspect-[3/4]"
-            position="object-[50%_78%]"
             className="border-[5px] border-ivory shadow-[0_18px_40px_-18px_rgba(43,33,28,0.45)] md:border-[7px]"
           />
           <Tag n="01" label="Leah & Bronte" className="-bottom-3 left-2" />

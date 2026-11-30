@@ -39,6 +39,7 @@ import justMarriedHoopSrc from "@/assets/img/just-married-hoop.jpg";
 import kiltCoupleSrc from "@/assets/img/kilt-couple.jpg";
 import lakesideNeonSrc from "@/assets/img/lakeside-neon.jpg";
 import leahBronteSrc from "@/assets/img/leah-bronte.jpg";
+import leahBrontePortraitSrc from "@/assets/img/leah-bronte-portrait.jpg";
 import miniVipsSrc from "@/assets/img/mini-vips.jpg";
 import mrMrsHoopSrc from "@/assets/img/mr-mrs-hoop.jpg";
 import namePlaceSrc from "@/assets/img/name-place.jpg";
@@ -107,6 +108,7 @@ export const img = {
   justMarriedHoop: { src: justMarriedHoopSrc, alt: "White hoop backdrop with draped fabric, pampas grass and a “Just Married” neon" },
   kiltCouple: { src: kiltCoupleSrc, alt: "Bride and groom in a kilt celebrating in front of an ivory floral backdrop" },
   lakesideNeon: { src: lakesideNeonSrc, alt: "Black arch with a neon sign and display cake overlooking a loch view" },
+  leahBrontePortrait: { src: leahBrontePortraitSrc, alt: "Leah and Bronte, founders of LAB Weddings & Events" },
   leahBronte: { src: leahBronteSrc, alt: "Leah and Bronte, founders of LAB Weddings & Events, at a styled reception" },
   miniVips: { src: miniVipsSrc, alt: "A young guest beside the “Mini VIPs” kids’ corner sign" },
   mrMrsHoop: { src: mrMrsHoopSrc, alt: "Acrylic hoop reading “Mr & Mrs” on a bed of white flowers" },

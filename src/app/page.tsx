@@ -2,29 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/home/Hero";
 import { ServiceIndex } from "@/components/home/ServiceIndex";
+import { IntroCollage } from "@/components/home/IntroCollage";
 import { ArrowLink } from "@/components/ArrowLink";
 import { ClosingCTA } from "@/components/ClosingCTA";
 import { AfterDarkVideo } from "@/components/AfterDarkVideo";
 import { NeonMarquee } from "@/components/Marquee";
 import { Drift } from "@/components/Parallax";
 import { MaskText, Reveal, RevealFrame } from "@/components/Reveal";
-import { img, type Photo } from "@/content/images";
+import { img } from "@/content/images";
 import { getStory } from "@/content/stories";
 import { collections } from "@/content/services";
 import { site } from "@/content/site";
-
-/** A word followed by a small arched photograph — kept together so the photo never wraps onto its own line */
-function WithPill({ children, photo, after = "" }: { children: React.ReactNode; photo: Photo; after?: string }) {
-  return (
-    <span className="whitespace-nowrap">
-      {children}
-      <span className="arch relative ml-[0.14em] inline-block h-[0.86em] w-[0.7em] translate-y-[0.1em] overflow-hidden align-baseline">
-        <Image src={photo.src} alt="" fill sizes="80px" className="object-cover" />
-      </span>
-      {after}
-    </span>
-  );
-}
 
 const featured = ["down-the-aisle", "ivory-embossed", "take-your-seat", "after-dark"].map((s) => getStory(s)!);
 
@@ -54,20 +42,22 @@ export default function Home() {
 
       {/* ── Introduction ─────────────────────────────────────── */}
       <section className="container-lux pb-24 pt-14 md:py-44" aria-labelledby="intro-heading">
-        <Reveal>
-          <p className="eyebrow text-taupe">A bit about us</p>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <h2 id="intro-heading" className="display-md mt-8 max-w-[22ch] md:max-w-[26ch]">
-            Since 2020, Leah &amp; <WithPill photo={img.leahBronte}>Bronte</WithPill> have brought hundreds of
-            celebrations to life — welcome <WithPill photo={img.autumnMirror} after=",">signs</WithPill>{" "}
-            <WithPill photo={img.ceremonyRoom} after=",">aisles</WithPill> seating plans and the{" "}
-            <em className="text-mocha">
-              finishing <WithPill photo={img.namePlace}>touches</WithPill>
-            </em>{" "}
-            your guests remember.
-          </h2>
-        </Reveal>
+        <div className="grid items-center gap-14 md:grid-cols-12 md:gap-6">
+          <div className="md:col-span-6">
+            <Reveal>
+              <p className="eyebrow text-taupe">A bit about us</p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <h2 id="intro-heading" className="display-md mt-8 max-w-[20ch]">
+                Since 2020, Leah &amp; Bronte have brought hundreds of celebrations to life — welcome signs, aisles,
+                seating plans and the <em className="text-mocha">finishing touches</em> your guests remember.
+              </h2>
+            </Reveal>
+          </div>
+          <div className="md:col-span-5 md:col-start-8">
+            <IntroCollage />
+          </div>
+        </div>
         <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-12">
           <Reveal className="md:col-span-4 md:col-start-6" delay={0.1}>
             <p className="leading-relaxed text-mocha">

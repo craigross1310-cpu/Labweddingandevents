@@ -20,6 +20,9 @@ export const site = {
   },
 } as const;
 
+/** Search indexing is off unless explicitly enabled (e.g. once live on labweddings.co.uk) */
+export const indexable = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
+
 export const nav = [
   { href: "/weddings", label: "Weddings" },
   { href: "/services", label: "Services" },

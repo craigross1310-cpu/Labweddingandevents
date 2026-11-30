@@ -45,4 +45,6 @@ ENQUIRY_FROM_EMAIL="LAB Enquiries <enquiries@labweddings.co.uk>"   # a sender on
 
 Until they are set, the form never claims an enquiry was sent: it shows a "Not sent yet" state with a pre-filled email to labeventsglasgow@outlook.com and a copy-to-clipboard option.
 
+Search indexing is **off** by default (`noindex` + `robots.txt` disallow) so preview deployments are never indexed. Set `NEXT_PUBLIC_ALLOW_INDEXING=true` when the site goes live on its real domain.
+
 Optional: `NEXT_PUBLIC_SITE_URL` sets the canonical URL used in metadata and the sitemap (defaults to https://labweddings.co.uk).

@@ -16,7 +16,7 @@ npm run build && npm start
 
 | Route | What it is |
 | --- | --- |
-| `/` | Home: arched hero slideshow, intro, selected stories, services index, approach, the details, after-dark film, testimonial, collections, Instagram, enquiry CTA |
+| `/` | Home, kept short on purpose: hero, intro collage, three featured stories, four "explore" doorways, the after-dark film, a testimonial and an enquiry CTA. Each main page ends with an "Up next" link so visitors keep moving through the site |
 | `/weddings` | Portfolio: eight stories plus a filterable archive with a full-screen viewer |
 | `/weddings/[slug]` | Individual story pages |
 | `/services` | Décor services, the Bronze/Silver/Gold collections, planning with Nola & Co, celebrations, FAQ |

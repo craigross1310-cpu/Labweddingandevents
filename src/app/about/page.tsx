@@ -5,6 +5,7 @@ import { MaskText, Reveal, RevealFrame } from "@/components/Reveal";
 import { ParallaxImage, Drift } from "@/components/Parallax";
 import { ArrowLink } from "@/components/ArrowLink";
 import { ClosingCTA } from "@/components/ClosingCTA";
+import { UpNext } from "@/components/UpNext";
 import { img } from "@/content/images";
 import { site } from "@/content/site";
 
@@ -205,6 +206,47 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Follow along */}
+      <section className="py-24 md:py-32" aria-labelledby="ig-heading">
+        <div className="container-lux flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <Reveal>
+            <p className="eyebrow text-taupe">Follow along</p>
+            <h2 id="ig-heading" className="mt-4 break-all font-display text-[clamp(1.55rem,6.4vw,4.25rem)] leading-tight">
+              <a href={site.social.instagram.url} target="_blank" rel="noopener noreferrer" className="link-underline">
+                {site.social.instagram.handle}
+              </a>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <ArrowLink href={site.social.instagram.url} external>
+              Open Instagram
+            </ArrowLink>
+          </Reveal>
+        </div>
+        <div className="mt-12 grid grid-cols-3 gap-1 px-1 md:grid-cols-6">
+          {[img.gbBackdrop, img.kiltCouple, img.slArch, img.takeYourSeat, img.ayeDoCouple, img.archKiss].map((p, i) => (
+            <a
+              key={i}
+              href={site.social.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative aspect-square overflow-hidden"
+              aria-label={`${p.alt} — view on Instagram`}
+            >
+              <Image
+                src={p.src}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 17vw, 33vw"
+                className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-lux)] group-hover:scale-105"
+              />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <UpNext href="/experience" title="How we" italic="work" line="From the first hello to the last dance — the six steps we take with every couple." photo={img.takeYourSeat} />
 
       <ClosingCTA
         photo={img.gbCakeWindow}

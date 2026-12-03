@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import { Reveal, RevealFrame } from "@/components/Reveal";
 import { ClosingCTA } from "@/components/ClosingCTA";
+import { UpNext } from "@/components/UpNext";
 import { articles } from "@/content/journal";
 import { img } from "@/content/images";
 
@@ -86,6 +87,8 @@ export default function JournalPage() {
           })}
         </div>
       </section>
+
+      <UpNext href="/weddings" title="Real" italic="stories" line="See the ideas from the journal brought to life at weddings and celebrations we have styled." photo={img.acrylicSeating} />
 
       <ClosingCTA photo={img.floralsBallroom} />
     </>

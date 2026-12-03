@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { MaskText, Reveal, RevealFrame } from "@/components/Reveal";
 import { ArchiveGallery } from "@/components/Gallery";
 import { ClosingCTA } from "@/components/ClosingCTA";
+import { UpNext } from "@/components/UpNext";
 import { archive, archiveCategories, stories } from "@/content/stories";
 import { img } from "@/content/images";
 
@@ -95,6 +96,8 @@ export default function WeddingsPage() {
           </div>
         </div>
       </section>
+
+      <UpNext href="/about" title="Meet" italic="Leah & Bronte" line="The two founders behind every setup — and the promise they started with in 2020." photo={img.leahBrontePortrait} />
 
       <ClosingCTA photo={img.acrylicSeating} lines={["Your story", <em key="i">could be next.</em>]} />
     </>

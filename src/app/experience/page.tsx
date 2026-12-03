@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { MaskText, Reveal, RevealFrame } from "@/components/Reveal";
 import { ArrowLink } from "@/components/ArrowLink";
 import { ClosingCTA } from "@/components/ClosingCTA";
+import { UpNext } from "@/components/UpNext";
 import { img, type Photo } from "@/content/images";
 
 export const metadata: Metadata = {
@@ -226,6 +227,8 @@ export default function ExperiencePage() {
           </div>
         </div>
       </section>
+
+      <UpNext href="/services" title="Services &" italic="collections" line="Décor and styling, our Bronze, Silver and Gold collections, and planning with Nola & Co." photo={img.gbBackdrop} />
 
       <ClosingCTA photo={img.helloBeautiful} lines={["Ready when", <em key="i">you are.</em>]} />
     </>

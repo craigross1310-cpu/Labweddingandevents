@@ -5,6 +5,8 @@ import { MaskText, Reveal, RevealFrame } from "@/components/Reveal";
 import { Drift } from "@/components/Parallax";
 import { ArrowLink } from "@/components/ArrowLink";
 import { ClosingCTA } from "@/components/ClosingCTA";
+import { UpNext } from "@/components/UpNext";
+import { NeonMarquee } from "@/components/Marquee";
 import { celebrations, collections, decorServices, faqs, planning } from "@/content/services";
 import { img } from "@/content/images";
 import { site } from "@/content/site";
@@ -153,6 +155,11 @@ export default function ServicesPage() {
       </section>
 
       {/* ── Collections ──────────────────────────────────── */}
+      <section className="bg-ink pb-14 pt-12 text-ivory grain" aria-label="Neon signs for hire">
+        <p className="eyebrow mb-4 text-center text-ivory/45">Neon signs for hire</p>
+        <NeonMarquee phrases={["Aye Do", "Just Married", "Mr & Mrs", "Engaged", "Let's Celebrate"]} />
+      </section>
+
       <section id="collections" className="scroll-mt-24 bg-espresso py-28 text-ivory grain md:py-40" aria-labelledby="collections-heading">
         <div className="container-lux">
           <div className="grid gap-8 md:grid-cols-12 md:items-end">
@@ -346,6 +353,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <UpNext href="/weddings" title="See it" italic="styled" line="Eight stories of weddings and celebrations from our team, plus the full photo archive." photo={img.ceremonyRoom} />
 
       <ClosingCTA photo={img.ceremonyRoom} />
     </>
